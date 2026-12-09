@@ -1,0 +1,45 @@
+name: Publish Nuget Release Package
+
+# Runs when a GitHub release is published. The package version comes from <Version> in
+# MudExRichTextEditor/MudExRichTextEditor.csproj: bump it before creating the release.
+# Publishing uses NuGet trusted publishing (OIDC); nuget.org needs a trusted publishing policy for
+# this repository and this workflow file (owner fgilde, repository MudExRichTextEditor,
+# workflow nuget_release_publish.yml).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # required so nuget.org can trade the OIDC token for a short lived key
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Build
+        run: dotnet build ./MudExRichTextEditor/MudExRichTextEditor.csproj --configuration Release
+
+      # the key this returns lives for one hour and the OIDC token behind it can only be
+      # traded once, so this step has to stay directly in front of the push
+      - name: NuGet trusted publishing login
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: fgilde   # nuget.org account name, not the mail address
+
+      - name: Publish Package
+        env:
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "MudExRichTextEditor/bin/Release/*.nupkg" -k "$NUGET_API_KEY" -s https://api.nuget.org/v3/index.json --skip-duplicate

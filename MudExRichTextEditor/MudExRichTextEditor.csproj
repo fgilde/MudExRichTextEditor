@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <Authors>Florian Gilde</Authors>
     <PackageIcon>icon.png</PackageIcon>
     <RepositoryUrl>https://github.com/fgilde/MudExRichTextEditor</RepositoryUrl>
@@ -10,7 +10,7 @@
     <Description>MudExRichTextEditor is a custom reusable control that allows us to easily consume Quill combining in a MudBlazor project.</Description>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>9.5.7</Version>
+    <Version>9.5.8</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <AssemblyVersion>$(Version)</AssemblyVersion>
   </PropertyGroup>
